@@ -1,0 +1,203 @@
+/* ════════════════════════════════════════════════════════════
+   CAMTALKERS TAIWAN — Article · Archive · CTA
+   (index.html 의 인라인 스타일 뒤에 붙어 assets/column.css 가 된다)
+   ════════════════════════════════════════════════════════════ */
+
+/* 읽기 진행 바 */
+.art-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 2px;
+  background: var(--crimson); transform: scaleX(0); transform-origin: left center;
+  will-change: transform;
+}
+
+/* 기사 레이아웃 */
+.art { padding-top: 60px; }
+.art-wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.arch-head .art-wrap, .arch-list .art-wrap { max-width: 960px; }
+
+.crumbs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding-top: 30px; font-size: 12px; line-height: 1.6; color: var(--muted);
+}
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--crimson); }
+.crumbs span[aria-hidden] { color: #BDBDBD; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+.art-head { padding: 40px 0 18px; }
+.art-kicker {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  margin: 0 0 22px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--ink);
+}
+.art-kind { color: var(--crimson); }
+.art-sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #C9C9C9; }
+.art-kicker time { color: var(--muted); font-weight: 700; }
+.art-kicker span:last-child { color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+.art-h1 {
+  margin: 0 0 24px; font-size: clamp(30px, 4.6vw, 46px); font-weight: 800;
+  letter-spacing: -0.035em; line-height: 1.28; color: var(--ink); word-break: keep-all;
+}
+.art-sum { margin: 0 0 28px; font-size: 17.5px; line-height: 1.72; color: var(--muted); }
+.art-by { margin: 0; padding-top: 20px; border-top: 1px solid var(--ink); font-size: 13px; color: var(--muted); }
+.art-by strong { color: var(--ink); font-weight: 700; }
+
+/* 목차 */
+.art-toc {
+  margin: 34px 0 6px; padding: 24px 26px 22px; background: var(--bg);
+  border-left: 2px solid var(--crimson); border-radius: 0 12px 12px 0;
+}
+.art-toc-h {
+  margin: 0 0 12px; font-family: var(--serif); font-style: italic;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.06em; color: var(--crimson);
+}
+.art-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.art-toc li { counter-increment: toc; margin: 0; }
+.art-toc li a {
+  display: flex; gap: 10px; padding: 7px 0; font-size: 14.5px; font-weight: 600;
+  line-height: 1.5; color: var(--ink); text-decoration: none;
+}
+.art-toc li a::before {
+  content: counter(toc, decimal-leading-zero); flex: none;
+  font-family: var(--serif); font-size: 13.5px; line-height: 1.6; color: var(--crimson);
+}
+.art-toc li a:hover { color: var(--crimson); }
+.art-toc li.toc-sub { padding-left: 24px; }
+.art-toc li.toc-sub a::before { content: "—"; font-family: inherit; font-size: 12px; }
+.art-toc li.toc-num a::before { content: none; }
+
+/* 본문 타이포그래피 */
+.art-body { padding: 24px 0 8px; counter-reset: h2c; }
+.art-body p { margin: 1.15em 0; font-size: 17px; line-height: 1.9; color: #2B2B2B; letter-spacing: -0.005em; }
+.art-body h2 {
+  counter-increment: h2c; margin: 2.3em 0 0.7em; padding-top: 28px; border-top: 1px solid var(--ink);
+  font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; color: var(--ink);
+}
+.art-body h2::before {
+  content: counter(h2c, decimal-leading-zero); display: block; margin-bottom: 8px;
+  font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: 0.06em; color: var(--crimson);
+}
+.art-body h3 { margin: 1.8em 0 0.5em; font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.45; color: var(--ink); }
+.art-body strong { font-weight: 700; color: var(--ink); }
+.art-body .em-red { color: var(--crimson); font-weight: 700; }
+.art-body a { color: var(--crimson); text-underline-offset: 3px; }
+.art-body ul, .art-body ol { margin: 1.1em 0; padding-left: 1.4em; }
+.art-body li { margin: 0.5em 0; font-size: 16.5px; line-height: 1.8; color: #2B2B2B; }
+.art-body li::marker { color: var(--crimson); font-weight: 700; }
+.art-body blockquote { margin: 2.2em 0; padding: 4px 0 4px 26px; border-left: 2px solid var(--crimson); }
+.art-body blockquote p {
+  margin: 0.35em 0; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.55;
+  font-weight: 700; letter-spacing: -0.025em; color: var(--ink);
+}
+.art-body hr { border: 0; width: 44px; height: 2px; background: var(--crimson); margin: 46px 0; }
+.art-body code { padding: 2px 6px; border-radius: 6px; background: var(--bg); font-size: 0.92em; }
+
+/* FAQ */
+.art-faq { margin: 54px 0 0; }
+.art-faq h2 {
+  margin: 0 0 4px; padding-top: 28px; border-top: 1px solid var(--ink);
+  font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.03em; color: var(--ink);
+}
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  position: relative; list-style: none; cursor: pointer; padding: 22px 44px 22px 0;
+  font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.55; color: var(--ink);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font-size: 24px; font-weight: 300; line-height: 1; color: var(--crimson);
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-a { margin: -4px 0 0; padding: 0 0 24px; font-size: 15.5px; line-height: 1.8; color: var(--muted); }
+
+.art-note { margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
+/* CTA 밴드 */
+.cta {
+  margin-top: 88px; padding: 88px 24px 84px; text-align: center; color: #fff;
+  background:
+    radial-gradient(900px 400px at 86% -20%, rgba(199,30,54,0.24), rgba(199,30,54,0) 60%),
+    linear-gradient(180deg, #272727 0%, #1B1B1B 100%);
+}
+.cta-in { max-width: 720px; margin: 0 auto; }
+.cta .eyebrow { justify-content: center; color: var(--crimson-soft); }
+.cta-title { margin: 0 0 16px; font-size: clamp(46px, 7vw, 84px); line-height: 0.95; font-weight: 600; letter-spacing: -0.03em; }
+.cta-title .dot { color: var(--crimson-soft); }
+.cta-sub { margin: 0 auto 30px; max-width: 520px; font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.76); }
+.cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.cta-primary {
+  display: inline-flex; align-items: center; background: var(--crimson); color: #fff;
+  padding: 15px 28px; border-radius: 999px; font-size: 14px; font-weight: 800; text-decoration: none;
+  transition: background .25s ease, transform .25s ease;
+}
+.cta-primary:hover { background: var(--crimson-hi); transform: translateY(-2px); }
+.cta-ghost {
+  display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.45); color: #fff;
+  padding: 15px 26px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background .25s ease, border-color .25s ease;
+}
+.cta-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+.cta-direct { margin: 26px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.55); }
+
+/* 관련 칼럼 */
+.rel { max-width: 1240px; margin: 0 auto; padding: 84px 40px 96px; }
+.rel-title { margin: 0 0 28px; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.rel-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rel-foot { margin: 30px 0 0; }
+.rel-foot a {
+  font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--ink); padding-bottom: 4px;
+}
+.rel-foot a:hover { color: var(--crimson); border-color: var(--crimson); }
+
+/* 아카이브 */
+.arch-head { padding-top: 0; }
+.arch-h1 { margin: 14px 0 14px; font-size: clamp(38px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
+.arch-sub { margin: 0; max-width: 640px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.arch-meta { margin: 16px 0 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.arch-count {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.arch-list { padding: 44px 0 0; }
+.jc-list { border-top: 1px solid var(--ink); }
+.jc-row {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 30px; gap: 16px; align-items: start;
+  padding: 34px 0 32px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit;
+}
+.jc-body { min-width: 0; }
+.jc-no { font-family: var(--serif); font-size: 34px; line-height: 1; font-weight: 500; color: var(--crimson); padding-top: 2px; }
+.jc-meta { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
+.jc-title {
+  margin: 0 0 8px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 800;
+  letter-spacing: -0.028em; line-height: 1.38; color: var(--ink); transition: color .25s ease;
+}
+.jc-sum { margin: 0; max-width: 640px; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+.jc-arrow { padding-top: 4px; text-align: right; font-size: 20px; color: var(--muted); transition: transform .3s ease, color .3s ease; }
+.jc-row:hover .jc-title { color: var(--crimson); }
+.jc-row:hover .jc-arrow { transform: translateX(5px); color: var(--crimson); }
+.arch-empty { margin: 0; padding: 40px 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 720px) {
+  .art { padding-top: 56px; }
+  .art-wrap { padding: 0 20px; }
+  .crumbs { padding-top: 22px; }
+  .art-head { padding: 26px 0 14px; }
+  .art-h1 { font-size: clamp(26px, 7.4vw, 34px); margin-bottom: 18px; }
+  .art-sum { font-size: 16px; }
+  .art-toc { margin: 26px 0 2px; padding: 20px 18px 18px; }
+  .art-toc li a { font-size: 14px; }
+  .art-body { padding: 16px 0 4px; }
+  .art-body p { font-size: 16px; line-height: 1.86; }
+  .art-body li { font-size: 15.5px; }
+  .art-body blockquote { padding-left: 20px; margin: 1.9em 0; }
+  .art-faq { margin-top: 44px; }
+  .faq-item summary { font-size: 15.5px; }
+  .faq-a { font-size: 14.5px; }
+  .cta { margin-top: 64px; padding: 68px 20px 64px; }
+  .rel { padding: 60px 20px 72px; }
+  .arch-list { padding-top: 34px; }
+  .jc-row { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 12px; padding: 26px 0; }
+  .jc-no { font-size: 24px; }
+  .jc-arrow { font-size: 17px; }
+}

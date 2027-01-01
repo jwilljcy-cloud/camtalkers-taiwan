@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>{{TITLE}} | CAMTALKERS TAIWAN</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="캠톡커즈 대만 프로젝트">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAMTALKERS TAIWAN">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{TITLE}} | CAMTALKERS TAIWAN">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{TITLE}}">
+<meta property="article:published_time" content="{{DATE_ISO}}">
+<meta property="article:modified_time" content="{{UPDATED_ISO}}">
+<meta property="article:section" content="{{SECTION}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}} | CAMTALKERS TAIWAN">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/logo-96.png">
+<link rel="apple-touch-icon" href="../assets/logo-160.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="../assets/column.css">
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="art-progress" id="artProgress" aria-hidden="true"></div>
+
+{{HEADER}}
+
+<main id="main">
+<article class="art">
+  <div class="art-wrap">
+    <nav class="crumbs" aria-label="현재 위치">
+      <a href="../index.html">홈</a><span aria-hidden="true">›</span><a href="index.html">Taipei Journal</a><span aria-hidden="true">›</span><span aria-current="page">{{TITLE}}</span>
+    </nav>
+
+    <header class="art-head">
+      <p class="art-kicker"><span class="art-kind">{{KIND_NO}}</span><span class="art-sep" aria-hidden="true"></span><time datetime="{{DATE_ISO}}">{{DATE_DOT}}</time><span class="art-sep" aria-hidden="true"></span><span>{{READ_MIN}}분 읽기</span></p>
+      <h1 class="art-h1">{{TITLE}}</h1>
+      <p class="art-sum">{{SUMMARY}}</p>
+      <p class="art-by">글 · <strong>캠톡커즈 대만 프로젝트 팀</strong></p>
+    </header>
+
+    {{TOC}}
+
+    <div class="art-body">
+{{BODY}}
+    </div>
+
+    {{FAQ}}
+
+    <p class="art-note">이 글은 캠톡커즈 대만 프로젝트 팀이 직접 작성한 에디토리얼 가이드입니다. 사진과 콘셉트는 이해를 돕기 위한 예시이며, 행사 일정·장소 등 세부 정보는 주최 측 공식 채널에서 최신 내용을 확인해 주세요.</p>
+  </div>
+</article>
+
+{{CTA}}
+
+{{RELATED}}
+</main>
+
+{{FOOTER}}
+
+{{JS}}
+</body>
+</html>
