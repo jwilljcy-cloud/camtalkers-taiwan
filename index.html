@@ -168,10 +168,10 @@
         },
         {
           "@type": "Question",
-          "name": "행사장 찾아가는 길은 어떻게 되나요?",
+          "name": "상담과 사전 문의는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "타이베이 지하철 淡水信義線 圓山站 1번 출구에서 도보 약 1~2분 거리입니다. 台北車站에서는 4정거장(약 6분), 桃園國際機場에서는 공항철도로 台北車站까지 약 36분 이동한 뒤 환승하면 됩니다."
+            "text": "홈페이지 「상담 · 사전 문의」 섹션의 카카오채널 상담하기 버튼으로 바로 연결하거나, 비공개 사전 문의 폼에 이름과 연락처를 남기면 됩니다. 카카오톡 ID hi2225, 전화·문자 010-6387-7285로도 문의하실 수 있습니다. 행사는 2027년 4월 24~25일 타이베이 花博爭艷館에서 열리며, 세부 일정은 주최 BooGooTEAM 공식 페이지에서 확인해 주세요."
           }
         }
       ]
@@ -338,17 +338,18 @@
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; padding: 7px 13px; border-radius: 999px;
     box-shadow: 0 8px 20px rgba(199,30,54,0.25); white-space: nowrap;
   }
-  .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .event-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: 24px; }
   .ev-card { margin: 0; min-width: 0; }
   .ev-img { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--bg); }
+  .ev-card--booth .ev-img { aspect-ratio: 16 / 9; }
   .ev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
   .ev-card:hover .ev-img img { transform: scale(1.04); }
-  .ev-badge {
-    position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 5px;
-    background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 13px;
-    border-radius: 999px; box-shadow: 0 8px 22px rgba(199,30,54,0.35); white-space: nowrap;
-  }
+  .ev-cap { margin: 8px 4px 0; font-size: 12px; line-height: 1.5; letter-spacing: 0.01em; color: var(--muted); }
   .ev-body { padding: 18px 4px 0; }
+  .ev-card--booth .ev-body { padding-top: 12px; }
+  @media (min-width: 901px) {
+    .ev-card:not(.ev-card--booth) .ev-body { padding-top: 38px; }
+  }
   .ev-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .ev-num { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--crimson); }
   .ev-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
@@ -461,30 +462,44 @@
   }
   .src-line a:hover { color: var(--crimson); border-color: var(--crimson); }
 
-  /* ── Access (찾아가는 길) ── */
-  .acc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .acc-card {
+  /* ── Contact (상담 · 사전 문의) ── */
+  .con-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .con-card {
     display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 30px 26px 28px;
     background: var(--white); border: 1px solid var(--line); border-radius: 18px;
   }
-  .acc-card.is-main {
+  .con-card.is-main {
     background:
       radial-gradient(420px 220px at 92% -18%, rgba(199,30,54,0.32), rgba(199,30,54,0) 62%),
       linear-gradient(180deg, #2B2B2B 0%, #1B1B1B 100%);
     border-color: var(--charcoal);
   }
-  .acc-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); }
-  .acc-card.is-main .acc-idx { color: var(--crimson-soft); }
-  .acc-card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.32; color: var(--ink); }
-  .acc-card.is-main h3 { color: #fff; }
-  .acc-card.is-main h3 span { font-family: var(--serif); font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.72); margin-left: 6px; letter-spacing: 0; }
-  .acc-addr { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; color: #fff; }
-  .acc-en { margin: 0; font-size: 12.5px; line-height: 1.6; letter-spacing: 0.01em; color: rgba(255,255,255,0.6); }
-  .acc-card p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
-  .acc-card strong { color: var(--ink); font-weight: 800; }
-  .acc-map { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; }
-  .acc-map a { font-size: 12.5px; font-weight: 800; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 3px; }
-  .acc-map a:hover { border-color: #fff; }
+  .con-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); }
+  .con-card.is-main .con-idx { color: var(--crimson-soft); }
+  .con-card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.32; color: var(--ink); }
+  .con-card.is-main h3 { color: #fff; }
+  .con-card p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+  .con-card.is-main p { color: rgba(255,255,255,0.72); }
+  .con-phone a { font-family: var(--serif); font-size: 27px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .con-phone a:hover { color: var(--crimson); }
+  .con-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 9px; }
+  .con-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13.5px; line-height: 1.5; }
+  .con-list li span { flex: none; min-width: 78px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: rgba(255,255,255,0.46); }
+  .con-list li a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
+  .con-list li a:hover { border-color: #fff; }
+  .con-copy { background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.4); padding: 0 0 2px; margin: 0; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .con-copy:hover { border-color: #fff; }
+  .con-copy.is-done { border-color: #9BE7B0; color: #9BE7B0; }
+  .con-btn, .con-actions a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+    transition: background .25s ease, transform .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .con-btn { margin-top: auto; align-self: flex-start; background: var(--crimson); color: #fff; box-shadow: 0 12px 28px rgba(199,30,54,0.35); }
+  .con-btn:hover { background: var(--crimson-hi); transform: translateY(-2px); }
+  .con-actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .con-actions a { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+  .con-actions a:hover { border-color: var(--ink); transform: translateY(-2px); }
 
   /* ── FAQ ── */
   .hfaq { max-width: 920px; border-top: 1px solid var(--ink); }
@@ -601,7 +616,7 @@
     .event-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
     .event-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 0; }
     .event-grid, .prog-grid, .crit-grid { grid-template-columns: 1fr; gap: 22px; }
-    .acc-grid { grid-template-columns: 1fr; gap: 16px; }
+    .con-grid { grid-template-columns: 1fr; gap: 16px; }
     .katch { grid-template-columns: 1fr; gap: 18px; padding: 28px 24px 26px; }
     .timeline { grid-template-columns: 1fr; gap: 22px; }
     .prog-card { min-height: 0; }
@@ -625,11 +640,10 @@
     .sec { padding: 62px 20px; }
     .sec-sub { font-size: 14.5px; margin-bottom: 32px; }
     .ev-img { border-radius: 12px; }
-    .ev-badge { top: 10px; left: 10px; font-size: 11px; padding: 6px 11px; }
     .prog-card { padding: 26px 22px 24px; }
     .journal-grid { grid-template-columns: 1fr; }
     .katch { padding: 24px 20px 22px; }
-    .acc-card { padding: 26px 22px 24px; }
+    .con-card { padding: 26px 22px 24px; }
     .hfaq summary { padding: 20px 40px 18px 0; font-size: 15.5px; }
     .hfaq .hfaq-a { font-size: 14.5px; padding-bottom: 22px; }
     .journal-grid > .j-card:only-child { padding: 28px 24px 24px; }
@@ -654,7 +668,7 @@
     <a class="logo" href="#top" aria-label="CAMTALKERS TAIWAN — 처음으로">CAMTALKERS <span>TAIWAN</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#event">EVENT</a>
-      <a href="#access">ACCESS</a>
+      <a href="#contact">CONTACT</a>
       <a href="#program">PROGRAM</a>
       <a href="#criteria">CRITERIA</a>
       <a href="#faq">FAQ</a>
@@ -716,7 +730,6 @@
             <source type="image/webp" srcset="assets/webp/taipei-duo.webp">
             <img src="assets/taipei-duo.png" alt="타이베이 거리를 걷는 두 크리에이터 — 현지 스냅 콘셉트" width="1152" height="864" loading="lazy" decoding="async">
           </picture>
-          <span class="ev-badge">★ 오직 캠톡커즈에서만</span>
         </div>
         <figcaption class="ev-body">
           <div class="ev-meta"><span class="ev-num">01</span><span class="ev-tag">LOCAL SNAP · REELS</span></div>
@@ -724,13 +737,14 @@
           <p>행사장 밖 타이베이 도심에서 스냅과 숏폼 콘텐츠를 촬영합니다. 개인 채널과 포트폴리오에 남길 현지 화보를 함께 만듭니다.</p>
         </figcaption>
       </figure>
-      <figure class="ev-card">
+      <figure class="ev-card ev-card--booth">
         <div class="ev-img">
           <picture>
             <source type="image/webp" srcset="assets/webp/taipei-booth.webp">
-            <img src="assets/taipei-booth.png" alt="화이트 톤의 캠톡커즈 공식 부스 인테리어 콘셉트" width="1152" height="864" loading="lazy" decoding="async">
+            <img src="assets/taipei-booth.png" alt="CAMTALK VIEWCHAT 브랜딩이 적용된 캠톡커즈 공식 부스 연출 시안" width="1344" height="756" loading="lazy" decoding="async">
           </picture>
         </div>
+        <p class="ev-cap">※ 공식 부스 연출 시안 이미지</p>
         <figcaption class="ev-body">
           <div class="ev-meta"><span class="ev-num">02</span><span class="ev-tag">OFFICIAL BOOTH</span></div>
           <h3>캠톡커즈 공식 부스</h3>
@@ -755,33 +769,42 @@
     <p class="src-line"><span>공식 행사 정보</span><a href="https://boogooteam.com/zhTW/activity/28" target="_blank" rel="noopener">CooMIC 二元創庫 5 · 주최 BooGooTEAM 공식 페이지</a><span>·</span><span>일정과 부스 구성은 주최 측 공지가 기준입니다.</span></p>
   </section>
 
-  <!-- Access -->
-  <section class="sec access" id="access" aria-labelledby="access-title">
-    <div class="eyebrow">Venue &amp; Access</div>
-    <h2 class="sec-title" id="access-title">찾아가는 길</h2>
-    <p class="sec-sub">행사장은 타이베이 도심 한복판, 지하철 圓山站 1번 출구 바로 앞 <strong>花博爭艷館</strong>(中山區玉門街1號)입니다. 시내에서도, 공항에서도 오는 길이 단순합니다.</p>
-    <div class="acc-grid">
-      <article class="acc-card is-main">
-        <div class="acc-idx">VENUE</div>
-        <h3>花博爭艷館 <span>Expo Dome</span></h3>
-        <p class="acc-addr">台北市中山區玉門街1號</p>
-        <p class="acc-en">No. 1, Yumen St., Zhongshan District, Taipei City 10491</p>
-        <div class="acc-map">
-          <a href="https://maps.google.com/?cid=13410076738749457403" target="_blank" rel="noopener">구글 지도에서 보기 →</a>
+  <!-- Contact (상담 · 사전 문의) -->
+  <section class="sec contact" id="contact" aria-labelledby="contact-title">
+    <div class="eyebrow">Consultation &amp; Contact</div>
+    <h2 class="sec-title" id="contact-title">상담 · 사전 문의</h2>
+    <p class="sec-sub">캠톡커즈 본사 공식 채널로 바로 상담받으실 수 있습니다. 지원 범위·일정·선발 기준은 상담 시 개별 안내드립니다.</p>
+    <div class="con-grid">
+      <article class="con-card is-main">
+        <div class="con-idx">KAKAO CHANNEL</div>
+        <h3>카카오채널 상담</h3>
+        <p>캠톡커즈 공식 카카오채널에서 가장 빠르게 상담받을 수 있습니다.</p>
+        <ul class="con-list">
+          <li><span>카카오채널</span><a href="https://pf.kakao.com/_NKDxjn" target="_blank" rel="noopener">pf.kakao.com/_NKDxjn</a></li>
+          <li><span>카카오톡 ID</span><button class="con-copy" type="button" data-copy="hi2225" data-done="복사됨 ✓" aria-label="카카오톡 아이디 hi2225 복사">hi2225 복사</button></li>
+        </ul>
+        <a class="con-btn" href="https://pf.kakao.com/_NKDxjn" target="_blank" rel="noopener">상담하기 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="con-card">
+        <div class="con-idx">PHONE · SMS</div>
+        <h3>전화 · 문자 상담</h3>
+        <p>본사 대표 직통 번호로 바로 연결됩니다. 통화가 어려우면 문자로 남겨 주세요.</p>
+        <p class="con-phone"><a href="tel:01063877285">010-6387-7285</a></p>
+        <div class="con-actions">
+          <a href="tel:01063877285">전화하기</a>
+          <a href="sms:01063877285">문자 보내기</a>
         </div>
       </article>
-      <article class="acc-card">
-        <div class="acc-idx">MRT</div>
-        <h3>捷運 淡水信義線 圓山站 1번 출구</h3>
-        <p>1번 출구에서 <strong>도보 약 1~2분</strong>. 台北車站에서는 淡水信義線 往淡水·北投 방향으로 <strong>4정거장 · 약 6분</strong>(요금 NT$20)이면 圓山站에 닿습니다. 悠遊卡(EasyCard) 한 장이면 지하철·버스·편의점을 모두 쓸 수 있습니다.</p>
-      </article>
-      <article class="acc-card">
-        <div class="acc-idx">AIRPORT</div>
-        <h3>桃園國際機場에서 오는 길</h3>
-        <p>공항철도(機場捷運) 직행열차로 台北車站까지 <strong>약 36분</strong>, 도보 환승 후 淡水信義線으로 4정거장 더 이동합니다. 공항에서 행사장까지 총 <strong>약 1시간</strong> 안팎입니다.</p>
+      <article class="con-card">
+        <div class="con-idx">PRIVATE INQUIRY</div>
+        <h3>비공개 사전 문의</h3>
+        <p>관심 구분·이름·연락처만 남기면 카카오톡으로 보낼 문의 내용을 자동으로 정리해 드립니다.</p>
+        <div class="con-actions">
+          <a href="#apply">사전 문의 작성 →</a>
+        </div>
       </article>
     </div>
-    <p class="src-line"><span>공식 행사 정보 출처</span><a href="https://boogooteam.com/zhTW/activity/28" target="_blank" rel="noopener">CooMIC 二元創庫 5 주최 BooGooTEAM 공식 페이지</a><span>·</span><span>세부 일정·입장 규정은 주최 측 공지가 우선합니다.</span></p>
+    <p class="src-line"><span>행사 정보</span><span>2027.04.24–25 · 타이베이 花博爭艷館</span><span>·</span><a href="https://boogooteam.com/zhTW/activity/28" target="_blank" rel="noopener">주최 BooGooTEAM 공식 페이지</a></p>
   </section>
 
   <!-- Program & support -->
@@ -894,8 +917,8 @@
           <p class="hfaq-a">성인 본인인증 가능하신 분이 대상입니다. 활동량·성과 및 내부 심사 기준을 충족한 크리에이터를 우선 선발하며, 파견이 확정되면 항공·숙박·의상/메이크업을 협의해 지원합니다. 세부 조건은 카카오톡 hi2225 또는 본사 대표 직통 010-6387-7285로 문의해 주세요.</p>
         </details>
         <details class="hfaq-item">
-          <summary>행사장 찾아가는 길은 어떻게 되나요?</summary>
-          <p class="hfaq-a">타이베이 지하철 淡水信義線 圓山站 1번 출구에서 도보 약 1~2분 거리입니다. 台北車站에서는 4정거장(약 6분), 桃園國際機場에서는 공항철도로 台北車站까지 약 36분 이동한 뒤 환승하면 됩니다.</p>
+          <summary>상담과 사전 문의는 어떻게 하나요?</summary>
+          <p class="hfaq-a">홈페이지 「상담 · 사전 문의」 섹션의 카카오채널 상담하기 버튼으로 바로 연결하거나, 비공개 사전 문의 폼에 이름과 연락처를 남기면 됩니다. 카카오톡 ID hi2225, 전화·문자 010-6387-7285로도 문의하실 수 있습니다. 행사는 2027년 4월 24~25일 타이베이 花博爭艷館에서 열리며, 세부 일정은 주최 BooGooTEAM 공식 페이지에서 확인해 주세요.</p>
         </details>
       </div>
       <p class="src-line"><span>더 궁금한 점은</span><a href="#apply">비공개 사전 문의</a><span>또는 카카오톡 hi2225 · 010-6387-7285로 문의해 주세요.</span></p>

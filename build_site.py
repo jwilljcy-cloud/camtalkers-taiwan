@@ -379,7 +379,7 @@ HEADER = """<header class="hd is-solid">
     <a class="logo" href="../" aria-label="CAMTALKERS TAIWAN — 홈으로">CAMTALKERS <span>TAIWAN</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="../#event">EVENT</a>
-      <a href="../#access">ACCESS</a>
+      <a href="../#contact">CONTACT</a>
       <a href="../#program">PROGRAM</a>
       <a href="../#criteria">CRITERIA</a>
       <a href="../#faq">FAQ</a>

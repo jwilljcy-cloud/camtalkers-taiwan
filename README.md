@@ -34,7 +34,7 @@ columns/
   {slug}.html               (자동 생성) 칼럼 상세 — 직접 수정 금지
   index.html                (자동 생성) Taipei Journal 목록 — 직접 수정 금지
 assets/
-  hero-taipei.png · taipei-duo.png · taipei-booth.png   에디토리얼 이미지 3종 (PNG 폴백)
+  hero-taipei.png · taipei-duo.png · taipei-booth.png   에디토리얼 이미지 3종 (PNG 폴백 · taipei-booth.png = CAMTALK VIEWCHAT 공식 부스 시안 1344×756)
   webp/hero-taipei.webp · taipei-duo.webp · taipei-booth.webp   WebP q80 · 폭 1080px (실제 전송본 · `<picture>` source)
   og-cover.jpg              OG/Twitter 공유 이미지 (1200×630)
   logo.png · logo-96.png · logo-160.png · favicon.png   공식 CAMTALKERS 로고
@@ -50,11 +50,11 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
 |---|---|
 | 히어로 | `hero-taipei.webp`(PNG 폴백 `<picture>`, `fetchpriority="high"`) 풀블리드 · `★ 오직 캠톡커즈에서만` pill · `TAIPEI 2027.`(H1 안에 `<span class="sr-only">대만 타이베이 코스프레 CooMIC 5 캠톡커즈 공식 부스</span>`) · `CooMIC 二元創庫 5 · 2027.04.24–25` · `사전 신청 문의 →` / `행사 일정 보기` |
 | 핵심 정보 | 행사명 · 일정 · 장소(타이베이 花博爭艷館) · 대상(성인 본인인증 가능하신 분) |
-| `#event` | CooMIC 5 공식 부스 프로젝트 개요 + `taipei-duo.webp` · `taipei-booth.webp` 에디토리얼 2장 (`★ 오직 캠톡커즈에서만` 배지 — 모델 얼굴을 가리지 않는 위치) + **한국 테마 온리전 Katch-UP! 5** 블록 + 공식 출처 링크(BooGooTEAM) |
-| `#access` | 찾아가는 길 — 花博爭艷館(台北市中山區玉門街1號) · 捷運 淡水信義線 圓山站 1번 출구 도보 1~2분 · 台北車站 4정거장 · 桃園國際機場 공항철도 약 36분 + 공식 출처 링크 |
+| `#event` | CooMIC 5 공식 부스 프로젝트 개요 + `taipei-duo.webp` · `taipei-booth.webp`(CAMTALK VIEWCHAT 브랜딩 공식 부스, 16:9 · `※ 공식 부스 연출 시안 이미지` 캡션) 에디토리얼 2장 + `★ 오직 캠톡커즈에서만` 배지 1개(섹션 상단, 사진 좌상단 중복 배지 없음) + **한국 테마 온리전 Katch-UP! 5** 블록 + 공식 출처 링크(BooGooTEAM) |
+| `#contact` | 상담 · 사전 문의 — 카카오채널(`pf.kakao.com/_NKDxjn` `상담하기 →` · 카카오톡 ID `hi2225`) · 전화·문자 `010-6387-7285` · `#apply` 비공개 사전 문의 폼 링크 + 행사 정보 한 줄(BooGooTEAM 공식 페이지). 대만 현장 주소·MRT·공항철도 블록은 홈에서 제거 |
 | `#program` | 항공·숙박·의상/메이크업 협의 지원 · 공식 부스 활동 · 현지 촬영·릴스 제작 · 1:1 전담 동행 케어 |
 | `#criteria` | 공개용 선발 안내(활동량·성과 및 내부 심사 기준 충족 크리에이터 우선 선발 / 귀국 후 활동 유지·사후 홍보 협조 약정) + 4단계 타임라인 + `성인 본인인증 가능하신 분 대상` |
-| `#faq` | 화면에 보이는 FAQ 5문항(`<details class="hfaq-item">`) — 홈 `FAQPage` JSON-LD 와 같은 문구(빌더가 동기화 검증) |
+| `#faq` | 화면에 보이는 FAQ 5문항(`<details class="hfaq-item">`, 5번은 상담·사전 문의 안내) — 홈 `FAQPage` JSON-LD 와 같은 문구(빌더가 동기화 검증) |
 | `#journal` | `columns/posts.json` 자동 연동 카드(최신 3편) + 전체 칼럼 링크 |
 | `#apply` | 비공개 사전 문의 폼 — 관심 구분 / 이름·연락처·SNS·한 줄 소개 → 복사 + 카카오톡 열기 · 복사만 하기 · 문자 · 전화 · `hi2225` 복사 |
 
@@ -117,6 +117,6 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
 
 ## QA
 
-`work/taiwan-upgrade-qa/qa.py` — Playwright로 390×844 · 1440×900 에서 홈(히어로 · `#event` Katch · `#access` · `#faq` · `#journal`) · 칼럼 3편 · 아카이브를 캡처하고,
+`work/taiwan-upgrade-qa/qa.py` — Playwright로 390×844 · 1440×900 에서 홈(히어로 · `#event` Katch · `#contact` · `#faq` · `#journal`) · 칼럼 3편 · 아카이브를 캡처하고,
 WebP 실제 사용 · 홈 전송량 · 콘솔 오류 · 가로 넘침 · 메타/JSON-LD · `../` 홈 링크 · FAQ 아코디언 동작을 검사합니다(결과 `work/taiwan-upgrade-qa/report.json`).
 초기 5뷰포트 QA(`work/taiwan-pages-qa/qa.py`)는 칼럼 1편·FAQ 3문항 기준의 구버전입니다.

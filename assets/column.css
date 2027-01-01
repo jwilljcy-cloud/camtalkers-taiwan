@@ -156,17 +156,18 @@
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.01em; padding: 7px 13px; border-radius: 999px;
     box-shadow: 0 8px 20px rgba(199,30,54,0.25); white-space: nowrap;
   }
-  .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .event-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); gap: 24px; }
   .ev-card { margin: 0; min-width: 0; }
   .ev-img { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--bg); }
+  .ev-card--booth .ev-img { aspect-ratio: 16 / 9; }
   .ev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
   .ev-card:hover .ev-img img { transform: scale(1.04); }
-  .ev-badge {
-    position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 5px;
-    background: var(--crimson); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 13px;
-    border-radius: 999px; box-shadow: 0 8px 22px rgba(199,30,54,0.35); white-space: nowrap;
-  }
+  .ev-cap { margin: 8px 4px 0; font-size: 12px; line-height: 1.5; letter-spacing: 0.01em; color: var(--muted); }
   .ev-body { padding: 18px 4px 0; }
+  .ev-card--booth .ev-body { padding-top: 12px; }
+  @media (min-width: 901px) {
+    .ev-card:not(.ev-card--booth) .ev-body { padding-top: 38px; }
+  }
   .ev-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .ev-num { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--crimson); }
   .ev-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
@@ -279,30 +280,44 @@
   }
   .src-line a:hover { color: var(--crimson); border-color: var(--crimson); }
 
-  /* ── Access (찾아가는 길) ── */
-  .acc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .acc-card {
+  /* ── Contact (상담 · 사전 문의) ── */
+  .con-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .con-card {
     display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 30px 26px 28px;
     background: var(--white); border: 1px solid var(--line); border-radius: 18px;
   }
-  .acc-card.is-main {
+  .con-card.is-main {
     background:
       radial-gradient(420px 220px at 92% -18%, rgba(199,30,54,0.32), rgba(199,30,54,0) 62%),
       linear-gradient(180deg, #2B2B2B 0%, #1B1B1B 100%);
     border-color: var(--charcoal);
   }
-  .acc-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); }
-  .acc-card.is-main .acc-idx { color: var(--crimson-soft); }
-  .acc-card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.32; color: var(--ink); }
-  .acc-card.is-main h3 { color: #fff; }
-  .acc-card.is-main h3 span { font-family: var(--serif); font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.72); margin-left: 6px; letter-spacing: 0; }
-  .acc-addr { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; color: #fff; }
-  .acc-en { margin: 0; font-size: 12.5px; line-height: 1.6; letter-spacing: 0.01em; color: rgba(255,255,255,0.6); }
-  .acc-card p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
-  .acc-card strong { color: var(--ink); font-weight: 800; }
-  .acc-map { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; }
-  .acc-map a { font-size: 12.5px; font-weight: 800; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 3px; }
-  .acc-map a:hover { border-color: #fff; }
+  .con-idx { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--crimson); }
+  .con-card.is-main .con-idx { color: var(--crimson-soft); }
+  .con-card h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.32; color: var(--ink); }
+  .con-card.is-main h3 { color: #fff; }
+  .con-card p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--muted); }
+  .con-card.is-main p { color: rgba(255,255,255,0.72); }
+  .con-phone a { font-family: var(--serif); font-size: 27px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .con-phone a:hover { color: var(--crimson); }
+  .con-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 9px; }
+  .con-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13.5px; line-height: 1.5; }
+  .con-list li span { flex: none; min-width: 78px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: rgba(255,255,255,0.46); }
+  .con-list li a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
+  .con-list li a:hover { border-color: #fff; }
+  .con-copy { background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.4); padding: 0 0 2px; margin: 0; color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .con-copy:hover { border-color: #fff; }
+  .con-copy.is-done { border-color: #9BE7B0; color: #9BE7B0; }
+  .con-btn, .con-actions a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+    transition: background .25s ease, transform .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .con-btn { margin-top: auto; align-self: flex-start; background: var(--crimson); color: #fff; box-shadow: 0 12px 28px rgba(199,30,54,0.35); }
+  .con-btn:hover { background: var(--crimson-hi); transform: translateY(-2px); }
+  .con-actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .con-actions a { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+  .con-actions a:hover { border-color: var(--ink); transform: translateY(-2px); }
 
   /* ── FAQ ── */
   .hfaq { max-width: 920px; border-top: 1px solid var(--ink); }
@@ -419,7 +434,7 @@
     .event-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
     .event-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 0; }
     .event-grid, .prog-grid, .crit-grid { grid-template-columns: 1fr; gap: 22px; }
-    .acc-grid { grid-template-columns: 1fr; gap: 16px; }
+    .con-grid { grid-template-columns: 1fr; gap: 16px; }
     .katch { grid-template-columns: 1fr; gap: 18px; padding: 28px 24px 26px; }
     .timeline { grid-template-columns: 1fr; gap: 22px; }
     .prog-card { min-height: 0; }
@@ -443,11 +458,10 @@
     .sec { padding: 62px 20px; }
     .sec-sub { font-size: 14.5px; margin-bottom: 32px; }
     .ev-img { border-radius: 12px; }
-    .ev-badge { top: 10px; left: 10px; font-size: 11px; padding: 6px 11px; }
     .prog-card { padding: 26px 22px 24px; }
     .journal-grid { grid-template-columns: 1fr; }
     .katch { padding: 24px 20px 22px; }
-    .acc-card { padding: 26px 22px 24px; }
+    .con-card { padding: 26px 22px 24px; }
     .hfaq summary { padding: 20px 40px 18px 0; font-size: 15.5px; }
     .hfaq .hfaq-a { font-size: 14.5px; padding-bottom: 22px; }
     .journal-grid > .j-card:only-child { padding: 28px 24px 24px; }
