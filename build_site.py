@@ -59,8 +59,8 @@ START_URL = "https://start.camtalkers.co.kr/"
 OG_IMAGE_PATH = "assets/og-cover.jpg"
 OG_IMAGE_W = 1200
 OG_IMAGE_H = 630
-HOME_TITLE = "대만 타이베이 코스프레 코믹파이브(CooMIC 5) 크리에이터 모집 | 캠톡 공식 1위 채용센터 캠톡커즈"
-HOME_DESC = "2027년 4월 24~25일 대만 타이베이 花博爭艷館 코스프레 행사 코믹파이브(CooMIC 二元創庫 5). 캠톡 공식 1위 채용센터 캠톡커즈 공식 부스 크리에이터 모집·일정·지원 범위를 확인하세요."
+HOME_TITLE = "캠톡커즈 대만 타이베이 코스프레 코믹파이브(CooMIC 5) 크리에이터 모집"
+HOME_DESC = "캠톡커즈 대만 타이베이 코스프레 코믹파이브(CooMIC 二元創庫 5, 2027.04.24–25 花博爭艷館) 크리에이터 모집. 캠톡 공식 1위 채용센터 공식 부스 일정·준비물·지원 범위를 확인하세요."
 
 # 캠톡커즈 공식 Organization 식별자 (본사 camtalkers.co.kr · start.camtalkers.co.kr 와 동일한 확인값)
 ORG_FOUNDER = "조한결"
