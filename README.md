@@ -34,7 +34,8 @@ columns/
   {slug}.html               (자동 생성) 칼럼 상세 — 직접 수정 금지
   index.html                (자동 생성) Taipei Journal 목록 — 직접 수정 금지
 assets/
-  hero-taipei.png · taipei-duo.png · taipei-booth.png   2027 타이베이 에디토리얼 이미지 3종
+  hero-taipei.png · taipei-duo.png · taipei-booth.png   에디토리얼 이미지 3종 (PNG 폴백)
+  webp/hero-taipei.webp · taipei-duo.webp · taipei-booth.webp   WebP q80 · 폭 1080px (실제 전송본 · `<picture>` source)
   og-cover.jpg              OG/Twitter 공유 이미지 (1200×630)
   logo.png · logo-96.png · logo-160.png · favicon.png   공식 CAMTALKERS 로고
   column.css                (자동 생성) 홈 스타일 + article.css
@@ -47,11 +48,13 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
 
 | 섹션 | 내용 |
 |---|---|
-| 히어로 | `hero-taipei.png` 풀블리드 · `★ 오직 캠톡커즈에서만` pill · `TAIPEI 2027.` · `CooMIC 二元創庫 5 · 2027.04.24–25` · `사전 신청 문의 →` / `행사 일정 보기` |
-| 핵심 정보 | 행사명 · 일정 · 장소(타이베이 花博爭艷館) · 대상(만 19세 이상 성인 본인인증 완료자) |
-| `#event` | CooMIC 5 공식 부스 프로젝트 개요 + `taipei-duo.png` · `taipei-booth.png` 에디토리얼 2장 (`★ 오직 캠톡커즈에서만` 배지 — 모델 얼굴을 가리지 않는 위치) |
+| 히어로 | `hero-taipei.webp`(PNG 폴백 `<picture>`, `fetchpriority="high"`) 풀블리드 · `★ 오직 캠톡커즈에서만` pill · `TAIPEI 2027.`(H1 안에 `<span class="sr-only">대만 타이베이 코스프레 CooMIC 5 캠톡커즈 공식 부스</span>`) · `CooMIC 二元創庫 5 · 2027.04.24–25` · `사전 신청 문의 →` / `행사 일정 보기` |
+| 핵심 정보 | 행사명 · 일정 · 장소(타이베이 花博爭艷館) · 대상(성인 본인인증 가능하신 분) |
+| `#event` | CooMIC 5 공식 부스 프로젝트 개요 + `taipei-duo.webp` · `taipei-booth.webp` 에디토리얼 2장 (`★ 오직 캠톡커즈에서만` 배지 — 모델 얼굴을 가리지 않는 위치) + **한국 테마 온리전 Katch-UP! 5** 블록 + 공식 출처 링크(BooGooTEAM) |
+| `#access` | 찾아가는 길 — 花博爭艷館(台北市中山區玉門街1號) · 捷運 淡水信義線 圓山站 1번 출구 도보 1~2분 · 台北車站 4정거장 · 桃園國際機場 공항철도 약 36분 + 공식 출처 링크 |
 | `#program` | 항공·숙박·의상/메이크업 협의 지원 · 공식 부스 활동 · 현지 촬영·릴스 제작 · 1:1 전담 동행 케어 |
-| `#criteria` | 공개용 선발 안내(활동량·성과 및 내부 심사 기준 충족 크리에이터 우선 선발 / 귀국 후 활동 유지·사후 홍보 협조 약정) + 4단계 타임라인 + `만 19세 이상 성인 본인인증 완료자 대상` |
+| `#criteria` | 공개용 선발 안내(활동량·성과 및 내부 심사 기준 충족 크리에이터 우선 선발 / 귀국 후 활동 유지·사후 홍보 협조 약정) + 4단계 타임라인 + `성인 본인인증 가능하신 분 대상` |
+| `#faq` | 화면에 보이는 FAQ 5문항(`<details class="hfaq-item">`) — 홈 `FAQPage` JSON-LD 와 같은 문구(빌더가 동기화 검증) |
 | `#journal` | `columns/posts.json` 자동 연동 카드(최신 3편) + 전체 칼럼 링크 |
 | `#apply` | 비공개 사전 문의 폼 — 관심 구분 / 이름·연락처·SNS·한 줄 소개 → 복사 + 카카오톡 열기 · 복사만 하기 · 문자 · 전화 · `hi2225` 복사 |
 
@@ -68,7 +71,7 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
    - `slug`: 소문자·숫자·하이픈만, 예 `2027-01-08-taipei-packing-list`
    - 마크다운: `##` 소제목(필수 3개 이상 — CSS가 `01`, `02` 번호를 자동으로 붙임), `###`, 문단,
      `-` 목록, `1.` 번호 목록, `> ` 인용, `**굵게**`, `==크림슨 강조==`, `[링크](주소)`, `---` 구분선
-   - 내부 링크: `[비공개 사전 문의](../index.html#apply)`, `[행사 소개](../index.html#event)`
+   - 내부 링크: `[비공개 사전 문의](../#apply)`, `[행사 소개](../#event)` (홈 링크는 `../` 로 통일 — `../index.html` 금지)
 2. `columns/posts.json` 배열에 글 1개를 추가한다.
    ```json
    {
@@ -85,7 +88,8 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
    }
    ```
    - `kind`: `JOURNAL`(타이베이 저널) · `GUIDE`(준비 가이드) · `NOTICE`(프로젝트 소식) — 생략하면 `JOURNAL`
-   - `faq`를 2~3개 넣으면 본문 아래 FAQ 아코디언과 `FAQPage` JSON-LD가 자동 생성됩니다.
+   - `summary` 는 카드 요약과 메타 description 에 그대로 쓰이므로 **110자 이하**로 쓴다
+   - `faq`를 2~4개 넣으면 본문 아래 FAQ 아코디언과 `FAQPage` JSON-LD가 자동 생성됩니다.
 3. `python3 build_site.py` → `python3 build_site.py --check` → 커밋·푸시.
 
 ## `--check` 가 검사하는 것
@@ -104,11 +108,15 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
 - 톤: 화이트 `#FFFFFF` · 크림슨 `#C71E36` · 차콜 `#292929` · 라이트그레이 `#F3F3F3`, Pretendard + Bodoni Moda 에디토리얼 매거진.
 - 공식 행사 정보: **CooMIC 二元創庫 5**, **2027.04.24(토) – 04.25(일)**, 대만 타이베이 **花博爭艷館**.
 - 독점성 문구는 `★ 오직 캠톡커즈에서만`, 푸터 하단에 `일부 화보는 콘셉트 이해를 돕기 위한 에디토리얼 샘플입니다.` 한 줄.
-- 선발 안내는 공개용 문구만: “활동량·성과 및 내부 심사 기준 충족 크리에이터 우선 선발”, “귀국 후 일정 기간 활동 유지 및 사후 홍보 협조 약정(상세 조건 개별 안내)”, “만 19세 이상 성인 본인인증 완료자 대상”.
+- 선발 안내는 공개용 문구만: “활동량·성과 및 내부 심사 기준 충족 크리에이터 우선 선발”, “귀국 후 일정 기간 활동 유지 및 사후 홍보 협조 약정(상세 조건 개별 안내)”, “성인 본인인증 가능하신 분 대상”.
+- 홈 `<title>`·`description`·`og:`·`twitter:` 는 `대만 타이베이 코스프레 CooMIC 5 (2027.04.24–25) | 캠톡커즈 공식 부스` 로 통일하고, 홈 본문에 `코스프레`·`캠톡`·`한국 테마 온리전 Katch-UP! 5`·`찾아가는 길`을 자연스럽게 둔다. 공식 행사 출처는 <https://boogooteam.com/zhTW/activity/28>.
+- 구조화 데이터: 홈 `Organization`(founder 조한결 · sameAs 4개) · `WebSite` · `WebPage` · `Event`(organizer 布穀町 BooGooTEAM · image) · `FAQPage`(5문항, 화면 FAQ 와 동일 문구).
+- 이미지는 WebP 우선(`assets/webp/`, q80 · 폭 1080px 이하) + PNG 폴백 `<picture>`. 히어로만 `fetchpriority="high"`+preload, 나머지는 `loading="lazy"`. 홈 전송량 목표 0.5MB 이하.
 - 내부 수치·내부 운영 기준·타 담당자 연락처·구 행사 일정은 공개 산출물에 쓰지 않습니다(빌더가 차단).
 - 연락처는 본사 전용(`hi2225`, `010-6387-7285`, `pf.kakao.com/_NKDxjn`)만 씁니다.
 
 ## QA
 
-`work/taiwan-pages-qa/qa.py` — Playwright로 홈·창간 칼럼·목록을 5개 뷰포트(360/390/768/1024/1440)에서 렌더해
-스크린샷 저장, 콘솔 오류 · 가로 넘침 · 이미지 로드 · 폼 복사/카톡/문자 링크 동작을 확인합니다.
+`work/taiwan-upgrade-qa/qa.py` — Playwright로 390×844 · 1440×900 에서 홈(히어로 · `#event` Katch · `#access` · `#faq` · `#journal`) · 칼럼 3편 · 아카이브를 캡처하고,
+WebP 실제 사용 · 홈 전송량 · 콘솔 오류 · 가로 넘침 · 메타/JSON-LD · `../` 홈 링크 · FAQ 아코디언 동작을 검사합니다(결과 `work/taiwan-upgrade-qa/report.json`).
+초기 5뷰포트 QA(`work/taiwan-pages-qa/qa.py`)는 칼럼 1편·FAQ 3문항 기준의 구버전입니다.

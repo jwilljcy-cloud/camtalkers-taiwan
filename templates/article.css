@@ -61,7 +61,7 @@
   font-family: var(--serif); font-size: 13.5px; line-height: 1.6; color: var(--crimson);
 }
 .art-toc li a:hover { color: var(--crimson); }
-.art-toc li.toc-sub { padding-left: 24px; }
+.art-toc li.toc-sub { padding-left: 24px; counter-increment: none; }
 .art-toc li.toc-sub a::before { content: "—"; font-family: inherit; font-size: 12px; }
 .art-toc li.toc-num a::before { content: none; }
 

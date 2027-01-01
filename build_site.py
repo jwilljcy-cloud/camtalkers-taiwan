@@ -59,8 +59,17 @@ START_URL = "https://start.camtalkers.co.kr/"
 OG_IMAGE_PATH = "assets/og-cover.jpg"
 OG_IMAGE_W = 1200
 OG_IMAGE_H = 630
-HOME_TITLE = "타이베이 CooMIC 二元創庫 5 · 2027.04.24–25 — 캠톡커즈 공식 부스 프로젝트"
-HOME_DESC = "2027년 4월 24~25일 대만 타이베이 CooMIC 二元創庫 5. 오직 캠톡커즈에서만 진행하는 공식 부스 프로젝트에서 함께할 크리에이터를 위한 사전 문의를 받습니다."
+HOME_TITLE = "대만 타이베이 코스프레 CooMIC 5 (2027.04.24–25) | 캠톡커즈 공식 부스"
+HOME_DESC = "2027년 4월 24~25일 대만 타이베이 花博爭艷館 코스프레 행사 CooMIC 二元創庫 5. 캠톡커즈 공식 부스 참가 안내·일정·준비물·지원 범위를 확인하세요."
+
+# 캠톡커즈 공식 Organization 식별자 (본사 camtalkers.co.kr · start.camtalkers.co.kr 와 동일한 확인값)
+ORG_FOUNDER = "조한결"
+ORG_SAME_AS = [
+    "https://pf.kakao.com/_NKDxjn",
+    "https://blog.naver.com/angkm540",
+    "https://www.instagram.com/camtalkers_life/",
+    "https://open.kakao.com/o/sM4E7FYi",
+]
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,80}$")
@@ -367,15 +376,17 @@ def faq_html(post: dict) -> str:
 # ────────────────────────── 공통 크롬(칼럼·아카이브) ──────────────────────────
 HEADER = """<header class="hd is-solid">
   <div class="hd-in">
-    <a class="logo" href="../index.html" aria-label="CAMTALKERS TAIWAN — 홈으로">CAMTALKERS <span>TAIWAN</span></a>
+    <a class="logo" href="../" aria-label="CAMTALKERS TAIWAN — 홈으로">CAMTALKERS <span>TAIWAN</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="../index.html#event">EVENT</a>
-      <a href="../index.html#program">PROGRAM</a>
-      <a href="../index.html#criteria">CRITERIA</a>
-      <a href="../index.html#journal" aria-current="true">JOURNAL</a>
-      <a href="../index.html#apply">APPLY</a>
+      <a href="../#event">EVENT</a>
+      <a href="../#access">ACCESS</a>
+      <a href="../#program">PROGRAM</a>
+      <a href="../#criteria">CRITERIA</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../#journal" aria-current="true">JOURNAL</a>
+      <a href="../#apply">APPLY</a>
     </nav>
-    <a class="nav-cta" href="../index.html#apply">사전 문의</a>
+    <a class="nav-cta" href="../#apply">사전 문의</a>
   </div>
 </header>"""
 
@@ -394,8 +405,8 @@ CTA = """<section class="cta" aria-labelledby="cta-title">
     <h2 class="cta-title serif" id="cta-title">COOMIC 5<span class="dot">.</span></h2>
     <p class="cta-sub">2027년 4월 24~25일, 대만 타이베이. 캠톡커즈 공식 부스에서 함께할 크리에이터의 비공개 사전 문의를 받습니다.</p>
     <div class="cta-actions">
-      <a class="cta-primary" href="../index.html#apply">사전 신청 문의하기 →</a>
-      <a class="cta-ghost" href="../index.html#event">행사 일정 보기</a>
+      <a class="cta-primary" href="../#apply">사전 신청 문의하기 →</a>
+      <a class="cta-ghost" href="../#event">행사 일정 보기</a>
     </div>
     <p class="cta-direct">카카오톡 hi2225 · 본사 대표 직통 010-6387-7285</p>
   </div>
@@ -430,6 +441,7 @@ def org_node() -> dict:
         "@type": "Organization",
         "@id": ORG_ID,
         "name": ORG_NAME,
+        "alternateName": "CAMTALKERS",
         "url": ORG_URL,
         "logo": {
             "@type": "ImageObject",
@@ -437,6 +449,8 @@ def org_node() -> dict:
             "width": 320,
             "height": 320,
         },
+        "founder": {"@type": "Person", "name": ORG_FOUNDER},
+        "sameAs": ORG_SAME_AS,
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "대만 CooMIC 5 프로젝트 사전 문의",
@@ -500,7 +514,7 @@ def render_column(post: dict, posts: list[dict], template: str) -> str:
             '    <div class="eyebrow">More from the Journal</div>\n'
             '    <h2 class="rel-title" id="rel-title">다음 매거진도 이어집니다</h2>\n'
             '    <p class="sec-sub">새 칼럼은 Taipei Journal과 홈페이지 JOURNAL 섹션에 차례로 올라갑니다.</p>\n'
-            '    <p class="rel-foot"><a href="index.html">전체 칼럼 보기 →</a> · <a href="../index.html#journal">홈페이지 JOURNAL</a></p>\n'
+            '    <p class="rel-foot"><a href="index.html">전체 칼럼 보기 →</a> · <a href="../#journal">홈페이지 JOURNAL</a></p>\n'
             "  </div>\n"
             "</section>"
         )
@@ -825,8 +839,29 @@ def validate(pages: dict[Path, str], posts: list[dict], sources: dict[str, str])
     # 2) 메타 · JSON-LD · 링크
     home_expected = f"{SITE_URL}/"
     home_text = pages[INDEX_HTML]
-    errors += check_meta("index.html", home_text, home_expected, ["Organization", "WebSite", "WebPage", "Event"])
+    errors += check_meta("index.html", home_text, home_expected, ["Organization", "WebSite", "WebPage", "Event", "FAQPage"])
     errors += check_links("index.html", INDEX_HTML, home_text, cache, pages)
+    # 홈 FAQ: 화면에 보이는 FAQ(<details class="hfaq-item">)와 FAQPage JSON-LD 문항 수·문구가 같아야 한다
+    hm = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', home_text, re.S)
+    if hm:
+        try:
+            hdata = json.loads(hm.group(1))
+            hfaq = [n for n in hdata.get("@graph", []) if n.get("@type") == "FAQPage"]
+            visible = re.findall(r'<details class="hfaq-item">\s*<summary>(.*?)</summary>\s*<p class="hfaq-a">(.*?)</p>\s*</details>', home_text, re.S)
+            if hfaq:
+                ents = hfaq[0].get("mainEntity", [])
+                if len(ents) < 4:
+                    errors.append(f"index.html: 홈 FAQPage 문항이 {len(ents)}개 — 4개 이상이어야 합니다")
+                if len(visible) != len(ents):
+                    errors.append(f"index.html: 홈 FAQ 화면 문항({len(visible)})과 FAQPage({len(ents)}) 수가 다릅니다")
+                else:
+                    for i, (q, a) in enumerate(visible):
+                        if html_lib.unescape(q).strip() != str(ents[i].get("name", "")).strip():
+                            errors.append(f"index.html: 홈 FAQ {i + 1}번 질문이 FAQPage 와 다릅니다")
+                        if html_lib.unescape(a).strip() != str(ents[i].get("acceptedAnswer", {}).get("text", "")).strip():
+                            errors.append(f"index.html: 홈 FAQ {i + 1}번 답변이 FAQPage 와 다릅니다")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"index.html: 홈 FAQPage 확인 실패 — {e}")
 
     archive_path = COLUMNS_DIR / "index.html"
     errors += check_meta("columns/index.html", pages[archive_path], url_for("columns/index.html"), ["Organization", "WebSite", "CollectionPage"])
@@ -847,7 +882,6 @@ def validate(pages: dict[Path, str], posts: list[dict], sources: dict[str, str])
                 faq_nodes = [n for n in data.get("@graph", []) if n.get("@type") == "FAQPage"]
                 if faq_nodes and len(faq_nodes[0].get("mainEntity", [])) != len(p["faq"]):
                     errors.append(f"{label}: FAQPage 문항 수({len(faq_nodes[0].get('mainEntity', []))})가 posts.json FAQ({len(p['faq'])})와 다릅니다")
-    # 홈 FAQ 가 있는 경우 FAQPage 도 자동 확인하지 않음(홈은 Organization + WebSite 만 필수)
 
     # 3) sitemap · robots · CNAME
     sitemap = pages[ROOT / "sitemap.xml"]
