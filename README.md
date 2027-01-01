@@ -99,7 +99,7 @@ scripts/publish.sh          빌드 + 커밋 + 푸시 헬퍼
   `시급`·`수수료`·`정산`·`급여` 처럼 일반 모집 사이트 문구는 오류는 아니지만 경고로 표시합니다.
 - **깨진 링크 0건**: 모든 `href`/`src`(상대 경로·앵커)와 `og:image` 파일 존재 여부.
 - **메타 누락 0건**: title · description · canonical · OG/Twitter · viewport · `lang="ko"` · JSON-LD 파싱 및 필수 노드
-  (홈: Organization + WebSite + WebPage + Event / 칼럼: Organization + WebSite + Article + BreadcrumbList + FAQPage / 목록: CollectionPage).
+  (홈: Organization + WebSite + WebPage + Event + FAQPage + 화면 FAQ 5문항 문구 일치 / 칼럼: Organization + WebSite + Article + BreadcrumbList + FAQPage / 목록: CollectionPage).
 - **산출물 최신 여부**(`--check`): 생성 파일이 `build_site.py` 결과와 같은지.
 - sitemap.xml URL 누락 · robots.txt Sitemap 주소 · CNAME 값.
 
