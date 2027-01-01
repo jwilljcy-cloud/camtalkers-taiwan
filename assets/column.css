@@ -166,7 +166,7 @@
   .ev-body { padding: 18px 4px 0; }
   .ev-card--booth .ev-body { padding-top: 12px; }
   @media (min-width: 901px) {
-    .ev-card:not(.ev-card--booth) .ev-body { padding-top: 38px; }
+    .ev-card:not(.ev-card--booth) .ev-body { padding-top: 12px; }
   }
   .ev-meta { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .ev-num { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--crimson); }
